@@ -3,7 +3,7 @@
 import { auth } from "@clerk/nextjs/server";
 import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
-import { getDbUserId } from "@/actions/user.action";
+import { getDbUserId } from "./user.actions";
 
 
 export async function getProfileByUsername(username : string){
@@ -85,6 +85,8 @@ export async function getUserPosts(userId : string) {
         createdAt: "desc",
       },
     });
+
+    return posts
     }catch(error){
         console.error("Error fetching user posts:", error);
         throw new Error("Failed to fetch user posts");

@@ -4,8 +4,11 @@ import { title } from 'process';
 import React from 'react'
 import ProfilePageClient from './ProfilePageClient';
 
-export async function generateMetadata({ params } : { params : { username : string}}) {
-  const user = await getProfileByUsername(params.username)
+//dynamic function
+export async function generateMetadata({ params } : { params : Promise<{ username : string}> }) {
+
+  const { username } = await params
+  const user = await getProfileByUsername(username)
   if(!user) return
 
   return {
@@ -15,9 +18,14 @@ export async function generateMetadata({ params } : { params : { username : stri
 }
 
 
-const ProfilePageServer = async ({ params } : {params : { username : string}}) => {
+const ProfilePageServer = async ({
+  params,
+}: {
+  params: Promise<{ username: string }>;
+}) => {
 
-      const user = await getProfileByUsername(params.username);
+      const { username } = await params;
+      const user = await getProfileByUsername(username);
 
       if(!user) notFound(); //next js in built function 
         
