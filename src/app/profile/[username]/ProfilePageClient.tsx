@@ -180,27 +180,26 @@ function ProfilePageClient({
           </Card>
         </div>
 
-        <Tabs defaultValue="posts" className="w-full">
-          <TabsList className="w-full justify-start border-b rounded-none h-auto p-0 bg-transparent">
-            <TabsTrigger
-              value="posts"
-              className="flex items-center gap-2 rounded-none data-[state=active]:border-b-2 data-[state=active]:border-primary
-               data-[state=active]:bg-transparent px-6 font-semibold"
-            >
-              <FileTextIcon className="size-4" />
-              Posts
-            </TabsTrigger>
-            <TabsTrigger
-              value="likes"
-              className="flex items-center gap-2 rounded-none data-[state=active]:border-b-2 data-[state=active]:border-primary
-               data-[state=active]:bg-transparent px-6 font-semibold"
-            >
-              <HeartIcon className="size-4" />
-              Likes
-            </TabsTrigger>
-          </TabsList>
+        <Tabs defaultValue="posts" className="flex w-full flex-col gap-4">
+          <TabsList className="flex h-auto w-full justify-start rounded-none border-b bg-transparent p-0">
+  <TabsTrigger
+    value="posts"
+    className="flex-none rounded-none px-6 py-3 data-[state=active]:border-b-2 data-[state=active]:border-primary"
+  >
+    <FileTextIcon className="mr-2 size-4" />
+    Posts
+  </TabsTrigger>
 
-          <TabsContent value="posts" className="mt-6">
+  <TabsTrigger
+    value="likes"
+    className="flex-none rounded-none px-6 py-3 data-[state=active]:border-b-2 data-[state=active]:border-primary"
+  >
+    <HeartIcon className="mr-2 size-4" />
+    Likes
+  </TabsTrigger>
+</TabsList>
+
+          <TabsContent value="posts" className="w-full">
             <div className="space-y-6">
               {posts.length > 0 ? (
                 posts.map((post) => <PostCard key={post.id} post={post} dbUserId={user.id} />)
@@ -210,7 +209,7 @@ function ProfilePageClient({
             </div>
           </TabsContent>
 
-          <TabsContent value="likes" className="mt-6">
+          <TabsContent value="likes" className="w-full">
             <div className="space-y-6">
               {likedPosts.length > 0 ? (
                 likedPosts.map((post) => <PostCard key={post.id} post={post} dbUserId={user.id} />)
